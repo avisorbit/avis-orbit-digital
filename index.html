@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Avis Orbit Digital Library — Robertsaganj</title>
+<meta name="description" content="Avis Orbit Digital Library - child-friendly site: registration, timings, fees, inventory, announcements, gallery, rules." />
+<style>
+  :root{--bg:#fbfbfd;--card:#fff;--muted:#6b7280;--accent:#0f172a;--brand:#2b6ef6;--success:#16a34a;--glass:rgba(255,255,255,0.6)}
+  *{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial}
+  body{margin:0;background:linear-gradient(180deg,#fbfdff 0,#ffffff 100%);color:var(--accent);min-height:100vh}
+  .wrap{max-width:1100px;margin:20px auto;padding:18px}
+  header{display:flex;align-items:center;gap:14px}
+  .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;box-shadow:0 6px 18px rgba(43,110,246,0.12)}
+  h1{margin:0;font-size:20px}
+  p.lead{margin:6px 0 18px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(15,23,42,0.06)}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input[type="text"],input[type="email"],input[type="tel"],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;background:#fff;font-size:14px}
+  .row{display:flex;gap:12px}
+  .row> *{flex:1}
+  .small{font-size:13px;color:var(--muted)}
+  button{background:var(--brand);color:white;border:none;padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer}
+  .muted{color:var(--muted);font-size:13px}
+  .timing{display:flex;flex-direction:column;gap:8px}
+  .slot{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:linear-gradient(90deg,#fbfcff,#ffffff);border:1px solid #f1f5f9}
+  .fee{font-weight:700}
+  .controls{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+  .tiny{font-size:12px;color:var(--muted)}
+  .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:#f1f5f9;font-weight:600}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  nav a{padding:8px 10px;border-radius:8px;text-decoration:none;background:#f8fafc;color:var(--brand);font-weight:700}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .photo{height:90px;border-radius:8px;background:linear-gradient(135deg,#eef2ff,#fff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+  .dark{background:#0b1020;color:#e6eefc}
+  .hidden{display:none}
+  .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2ff;color:var(--brand);font-weight:700}
+  table{width:100%;border-collapse:collapse}
+  td,th{border:1px solid #eee;padding:8px;font-size:13px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .toggle{padding:8px;border-radius:8px;background:#f1f5f9;border:none;cursor:pointer}
+  .notice{background:#fff7ed;border:1px solid #ffedd5;padding:10px;border-radius:8px;color:#92400e}
+  .lang-switch{background:#eef2ff;border:1px solid #dbeafe;padding:6px;border-radius:8px}
+  .btn-ghost{background:transparent;border:1px solid #e6e9ef;color:var(--brand);padding:8px;border-radius:8px;cursor:pointer}
+  .muted-2{color:#94a3b8}
+</style>
+</head>
+<body>
+  <div class="wrap" id="app">
+    <header>
+      <div class="logo">AO</div>
+      <div>
+        <h1 id="title">Avis Orbit Digital Library</h1>
+        <p class="lead" id="subtitle">Pusauli Road, Robertsaganj, Sonbhadra, UP — 231216</p>
+        <div class="topbar">
+          <div class="chip" id="statusChip">Open to students</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="toggle" id="darkToggle">Dark</button>
+            <select id="lang" class="lang-switch" title="Language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="card" aria-hidden="false" style="margin-top:12px">
+      <a href="#register" onclick="scrollToId('register')">Register</a>
+      <a href="#timings" onclick="scrollToId('timings')">Timings</a>
+      <a href="#inventory" onclick="scrollToId('inventory')">Inventory</a>
+      <a href="#rules" onclick="scrollToId('rules')">Rules</a>
+      <a href="#announcements" onclick="scrollToId('announcements')">Announcements</a>
+      <a href="#gallery" onclick="scrollToId('gallery')">Gallery</a>
+    </nav>
+
+    <div class="grid mt12">
+      <main class="card" id="mainCard">
+        <section id="register">
+          <h2 id="regHeading">Student registration</h2>
+          <p class="muted" id="regLead">Easy sign-up for students. Data stored in browser — admin can export CSV.</p>
+
+          <form id="regForm" onsubmit="return false;" style="margin-top:12px">
+            <div class="row">
+              <div>
+                <label for="name" id="lblName">Full name</label>
+                <input id="name" type="text" required placeholder="First Last" />
+              </div>
+              <div>
+                <label for="age" id="lblAge">Age</label>
+                <input id="age" type="text" required placeholder="e.g. 16" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:10px">
+              <div style="flex:2">
+                <label for="school" id="lblSchool">School / College</label>
+                <input id="school" type="text" placeholder="Institution (optional)" />
+              </div>
+              <div style="flex:1">
+                <label for="phone" id="lblPhone">Phone</label>
+                <input id="phone" type="tel" placeholder="Mobile number" />
+              </div>
+            </div>
+
+            <div style="margin-top:10px">
+              <label for="email" id="lblEmail">Email</label>
+              <input id="email" type="email" placeholder="student@example.com (optional)" />
+            </div>
+
+            <div style="margin-top:14px" id="timings">
+              <label id="lblChoose">Choose a visiting slot (timings & fees)</label>
+              <div class="timing" id="slots"></div>
+            </div>
+
+            <div style="margin-top:10px;display:flex;align-items:center;gap:12px">
+              <div style="flex:1">
+                <label for="notes" id="lblNotes">Notes (optional)</label>
+                <input id="notes" type="text" placeholder="e.g. prefers weekends" />
+              </div>
+              <div style="width:160px">
+                <label>&nbsp;</label>
+                <button id="registerBtn">Register</button>
+              </div>
+            </div>
+
+            <p id="regMsg" class="help" aria-live="polite"></p>
+          </form>
+
+          <div class="mt12">
+            <h3 id="whatElse">What else is included</h3>
+            <ul class="tiny" id="featuresList">
+              <li>Child-friendly UI — big buttons, clear labels.</li>
+              <li>Printable membership card after registration.</li>
+              <li>Admin export (CSV) and local storage backup.</li>
+              <li>Book inventory (add/search simple list).</li>
+              <li>Announcements & events.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="announcements" class="mt12">
+          <h3>Announcements</h3>
+          <div id="annList"></div>
+          <div class="mt8">
+            <input id="annText" placeholder="Write an announcement (admin only)" />
+            <button id="addAnn">Add</button>
+            <small class="muted-2">Admin password required to add: <strong>librarian123</strong></small>
+          </div>
+        </section>
+
+        <section id="gallery" class="mt12">
+          <h3>Gallery</h3>
+          <div class="gallery" id="galleryGrid">
+            <div class="photo">Reading</div>
+            <div class="photo">Kids</div>
+            <div class="photo">Workshop</div>
+          </div>
+          <div class="mt8">
+            <input id="photoLabel" placeholder="Photo label (admin)" />
+            <button id="addPhoto">Add</button>
+          </div>
+        </section>
+      </main>
+
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="chip" id="openChip">Open</div>
+            <p class="muted tiny" style="margin-top:8px">Address</p>
+            <strong id="addr">Avis Orbit Digital Library</strong>
+            <div class="muted tiny">Pusauli Road, Robertsaganj, Sonbhadra, UP — 231216</div>
+          </div>
+          <div style="text-align:right">
+            <div class="pill" id="visCount">0 regs</div>
+          </div>
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9" />
+
+        <h3 id="timingHead">Library timings & fee options</h3>
+        <div class="muted tiny" id="timingLead">Choose a slot to see its fee. Fees can be per visit or monthly.</div>
+
+        <div id="slotArea" style="margin-top:10px"></div>
+
+        <div class="controls">
+          <button id="openMapBtn" type="button">Map & Directions</button>
+          <button id="deployGuide" type="button">Deploy (Get link)</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4>Admin</h4>
+          <p class="tiny muted">View registrations, manage inventory & export CSV</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input id="adminPass" type="password" placeholder="admin password" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6e9ef" />
+            <button id="adminBtn">Open</button>
+          </div>
+          <div id="adminMsg" class="help"></div>
+        </div>
+
+        <div style="margin-top:14px">
+          <small class="muted tiny">Contact: +91 — (add local number) • Email: info@avisorbit.example</small>
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid #f1f5f9" />
+
+        <section id="inventory" class="mt8">
+          <h4>Book inventory</h4>
+          <div style="display:flex;gap:8px">
+            <input id="bookTitle" placeholder="Book title" />
+            <input id="bookAuthor" placeholder="Author" />
+            <button id="addBook">Add</button>
+          </div>
+          <div class="mt8">
+            <input id="searchBook" placeholder="Search books..." />
+          </div>
+          <div style="margin-top:8px;max-height:220px;overflow:auto">
+            <table id="booksTable"><thead><tr><th>Title</th><th>Author</th><th></th></tr></thead><tbody></tbody></table>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card mt12" id="rules">
+      <h3>Library Rules</h3>
+      <ol>
+        <li>Keep silence inside the library.</li>
+        <li>Return books on time. Late fees may apply.</li>
+        <li>Children must be accompanied by an adult.</li>
+        <li>Handle books with care.</li>
+        <li>Follow staff instructions.</li>
+      </ol>
+    </section>
+
+    <footer class="mt12">
+      <div class="tiny">Built for Avis Orbit Digital Library • Use GitHub Pages or Netlify to deploy.</div>
+    </footer>
+  </div>
+
+<script>
+// CONFIG
+const SLOTS = [
+  {id:'s1',name:{en:'Morning (8:00 - 11:00)',hi:'सुकाल (8:00 - 11:00)'},desc:{en:'Quiet study slot',hi:'शांति हेतु'},fee:20},
+  {id:'s2',name:{en:'Afternoon (12:00 - 15:00)',hi:'दोपहर (12:00 - 15:00)'},desc:{en:'Reading & reference',hi:'पढ़ाई व संदर्भ'},fee:15},
+  {id:'s3',name:{en:'Evening (16:00 - 19:00)',hi:'शाम (16:00 - 19:00)'},desc:{en:'Group study / activities',hi:'समूह पढ़ाई'},fee:25},
+  {id:'s4',name:{en:'Weekend Special (Sat/Sun 10:00 - 14:00)',hi:'वीकेंड स्पेशल (शनि/रवि)'},desc:{en:'Workshops & events',hi:'कार्यशाला और कार्यक्रम'},fee:40}
+];
+const ADMIN_PASS = 'librarian123'; // change this after deployment if you want
+// TRANSLATIONS
+const TEXT = {
+  en: {
+    register:'Student registration', lblName:'Full name', lblAge:'Age', lblSchool:'School / College', lblPhone:'Phone',
+    lblEmail:'Email', lblChoose:'Choose a visiting slot (timings & fees)', lblNotes:'Notes (optional)', registerBtn:'Register',
+    whatElse:'What else is included', announcements:'Announcements', gallery:'Gallery', inventory:'Book inventory', rules:'Library Rules'
+  },
+  hi: {
+    register:'छात्र पंजीकरण', lblName:'पूरा नाम', lblAge:'उम्र', lblSchool:'विद्यालय / कॉलेज', lblPhone:'फोन',
+    lblEmail:'ईमेल', lblChoose:'समय और शुल्क चुनें', lblNotes:'नोट्स (वैकल्पिक)', registerBtn:'पंजीकरण',
+    whatElse:'अन्य सुविधाएँ', announcements:'सूचनाएँ', gallery:'गैलरी', inventory:'पुस्तक सूची', rules:'लाइब्रेरी नियम'
+  }
+};
+
+// Helpers
+function el(id){return document.getElementById(id)}
+function scrollToId(id){ const t = document.getElementById(id); if(t) t.scrollIntoView({behavior:'smooth'}); }
+
+// render slots
+function renderSlots(lang='en'){
+  const slotsEl = el('slots'); slotsEl.innerHTML='';
+  const slotArea = el('slotArea'); slotArea.innerHTML='';
+  SLOTS.forEach((s,idx)=>{
+    const wrap = document.createElement('label');
+    wrap.style.display='flex';wrap.style.alignItems='center';wrap.style.justifyContent='space-between';wrap.style.padding='8px';wrap.style.borderRadius='8px';wrap.style.border='1px solid #f1f5f9';wrap.style.marginBottom='8px';
+    const name = s.name[lang] || s.name.en;
+    const desc = s.desc[lang] || s.desc.en;
+    wrap.innerHTML = `<div><input type=radio name=slot value="${s.id}" id="slot_${s.id}" ${idx===0? 'checked':''} /> <strong style="margin-left:8px">${name}</strong><div class="small" style="margin-left:28px;color:var(--muted)">${desc}</div></div><div style="text-align:right"><div class="fee">₹${s.fee}</div><div class="small" style="color:var(--muted)">per visit</div></div>`;
+    slotsEl.appendChild(wrap);
+
+    const slotCard = document.createElement('div');
+    slotCard.className='slot'; slotCard.style.marginBottom='8px';
+    slotCard.innerHTML = `<div><strong>${name}</strong><div class='small' style='color:var(--muted)'>${desc}</div></div><div style='text-align:right'><div class='fee'>₹${s.fee}</div><div class='small' style='color:var(--muted)'>per visit</div></div>`;
+    slotArea.appendChild(slotCard);
+  });
+}
+
+// registration
+function initRegistration(){
+  el('registerBtn').addEventListener('click', ()=>{
+    const name = el('name').value.trim(); const age = el('age').value.trim();
+    const school = el('school').value.trim(); const phone = el('phone').value.trim();
+    const email = el('email').value.trim(); const notes = el('notes').value.trim();
+    const slotVal = document.querySelector('input[name=slot]:checked')?.value;
+    if(!name || !age){ el('regMsg').textContent='Please enter name and age.'; return; }
+    const slotObj = SLOTS.find(s=>s.id===slotVal) || SLOTS[0];
+    const reg = {id:'r_'+Date.now(),name,age,school,phone,email,notes,slot:slotObj.name.en,fee:slotObj.fee,ts:new Date().toISOString()};
+    const all = JSON.parse(localStorage.getItem('avis_regs')||'[]'); all.push(reg); localStorage.setItem('avis_regs', JSON.stringify(all));
+    el('regMsg').innerHTML = `✅ Registered! <strong>${name}</strong> — Selected: <em>${slotObj.name.en}</em>. Fee: ₹${slotObj.fee}.`;
+    showCard(reg);
+    el('notes').value=''; updateCounts();
+  });
+}
+
+// printable membership card
+function showCard(reg){ const w = window.open('','_blank','width=420,height=260'); const html = `
+<html><head><title>Membership Card</title><style>body{font-family:Inter,Arial;padding:16px} .card{border:2px solid #111;padding:12px;border-radius:8px;width:360px} h2{margin:0} .muted{color:#6b7280}</style></head><body>
+<div class='card'><h2>Avis Orbit Digital Library</h2><div class='muted'>Pusauli Road, Robertsaganj, Sonbhadra, UP</div><hr/><div><strong>Name:</strong> ${escapeHtml(reg.name)}</div><div><strong>Slot:</strong> ${escapeHtml(reg.slot)}</div><div><strong>Fee:</strong> ₹${reg.fee}</div><div style='margin-top:8px'><small class='muted'>Membership ID: ${reg.id}</small></div></div><script>window.print();</script></body></html>`;
+w.document.write(html); w.document.close(); }
+
+// admin open
+el('adminBtn').addEventListener('click', ()=>{
+  const pass = el('adminPass').value; const msg = el('adminMsg'); if(pass!==ADMIN_PASS){ msg.textContent='Incorrect admin password.'; return; }
+  const regs = JSON.parse(localStorage.getItem('avis_regs')||'[]'); if(regs.length===0){ msg.textContent='No registrations yet.'; return; }
+  const w = window.open('','_blank','width=900,height=600');
+  const rows = regs.map(r=>`<tr><td>${escapeHtml(r.id)}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.age)}</td><td>${escapeHtml(r.phone||'')}</td><td>${escapeHtml(r.email||'')}</td><td>${escapeHtml(r.slot)}</td><td>₹${r.fee}</td><td>${escapeHtml(r.ts)}</td></tr>`).join('');
+  const csv = toCSV(regs); const html = `
+  <html><head><title>Registrations</title><style>body{font-family:Inter,Arial;padding:10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px}</style></head><body>
+  <h2>Registrations</h2><a id='dl' href='#'>Download CSV</a><table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th><th>Email</th><th>Slot</th><th>Fee</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table>
+  <script>const csv = ${JSON.stringify(csv)}; const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob); document.getElementById('dl').href = url; document.getElementById('dl').download='avis_regs.csv';</script>
+  </body></html>`;
+  w.document.write(html); w.document.close();
+});
+
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toCSV(arr){ if(!arr || !arr.length) return ''; const keys = Object.keys(arr[0]); const lines = [keys.join(',')]; arr.forEach(o=>{ lines.push(keys.map(k=>`"${(o[k]||'').toString().replace(/"/g,'""')}"`).join(',')); }); return lines.join('\n'); }
+
+// map & deploy
+document.getElementById && null; // safety for environments without DOM
+
+// The rest of interactive bindings are added after DOM loads
+document.addEventListener('DOMContentLoaded', function(){
+  // map & deploy
+  document.getElementById('openMapBtn').addEventListener('click', function(){ const q = encodeURIComponent('Avis Orbit Digital Library Pusauli Road Robertsaganj Sonbhadra UP 231216'); window.open('https://www.google.com/maps/search/?api=1&query='+q,'_blank'); });
+  document.getElementById('deployGuide').addEventListener('click', function(){ alert('Quick deploy: Create GitHub repo avis-orbit-digital and upload this index.html. Enable Pages: https://avisorbit.github.io/avis-orbit-digital/'); });
+
+  // announcements (admin)
+  document.getElementById('addAnn').addEventListener('click', function(){ const pass = prompt('Enter admin password to add announcement:'); if(pass!==ADMIN_PASS){ alert('Wrong password'); return; } const text = document.getElementById('annText').value.trim(); if(!text) return alert('Enter text'); const all = JSON.parse(localStorage.getItem('avis_ann')||'[]'); all.unshift({id:'a_'+Date.now(),text,ts:new Date().toISOString()}); localStorage.setItem('avis_ann', JSON.stringify(all)); document.getElementById('annText').value=''; renderAnns(); });
+
+  // gallery admin add (text only)
+  document.getElementById('addPhoto').addEventListener('click', function(){ const pass = prompt('Enter admin password to add photo:'); if(pass!==ADMIN_PASS){ alert('Wrong password'); return; } const label = document.getElementById('photoLabel').value.trim(); if(!label) return alert('Enter label'); const g = JSON.parse(localStorage.getItem('avis_gallery')||'[]'); g.unshift({id:'p_'+Date.now(),label}); localStorage.setItem('avis_gallery', JSON.stringify(g)); document.getElementById('photoLabel').value=''; renderGallery(); });
+
+  // books inventory
+  document.getElementById('addBook').addEventListener('click', function(){ const title = document.getElementById('bookTitle').value.trim(); const author = document.getElementById('bookAuthor').value.trim(); if(!title) return alert('Enter title'); const books = JSON.parse(localStorage.getItem('avis_books')||'[]'); books.unshift({id:'b_'+Date.now(),title,author}); localStorage.setItem('avis_books', JSON.stringify(books)); document.getElementById('bookTitle').value=''; document.getElementById('bookAuthor').value=''; renderBooks(); });
+  document.getElementById('searchBook').addEventListener('input', function(){ const q = document.getElementById('searchBook').value.toLowerCase(); const rows = Array.from(document.querySelectorAll('#booksTable tbody tr')); rows.forEach(function(r){ r.style.display = r.textContent.toLowerCase().includes(q)?'':'none'; }); });
+
+  // admin open
+  document.getElementById('adminBtn').addEventListener('click', function(){ const pass = document.getElementById('adminPass').value; const msg = document.getElementById('adminMsg'); if(pass!==ADMIN_PASS){ msg.textContent='Incorrect admin password.'; return; } const regs = JSON.parse(localStorage.getItem('avis_regs')||'[]'); if(regs.length===0){ msg.textContent='No registrations yet.'; return; } const w = window.open('','_blank','width=900,height=600'); const rows = regs.map(function(r){ return '<tr><td>'+escapeHtml(r.id)+'</td><td>'+escapeHtml(r.name)+'</td><td>'+escapeHtml(r.age)+'</td><td>'+escapeHtml(r.phone||'')+'</td><td>'+escapeHtml(r.email||'')+'</td><td>'+escapeHtml(r.slot)+'</td><td>₹'+r.fee+'</td><td>'+escapeHtml(r.ts)+'</td></tr>'; }).join(''); const csv = toCSV(regs); const html = '<html><head><title>Registrations</title><style>body{font-family:Inter,Arial;padding:10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px}</style></head><body><h2>Registrations</h2><a id="dl" href="#">Download CSV</a><table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th><th>Email</th><th>Slot</th><th>Fee</th><th>Time</th></tr></thead><tbody>'+rows+'</tbody></table><script>const csv = '+JSON.stringify(toCSV(JSON.parse(localStorage.getItem('avis_regs')||'[]')))+'; const blob = new Blob([csv],{type:"text/csv"}); const url = URL.createObjectURL(blob); document.getElementById("dl").href = url; document.getElementById("dl").download = "avis_regs.csv";<'+"/script></body></html>"; w.document.write(html); w.document.close(); });
+
+  // registration bindings
+  document.getElementById('registerBtn').addEventListener('click', function(){ const name = document.getElementById('name').value.trim(); const age = document.getElementById('age').value.trim(); const school = document.getElementById('school').value.trim(); const phone = document.getElementById('phone').value.trim(); const email = document.getElementById('email').value.trim(); const notes = document.getElementById('notes').value.trim(); const slotVal = document.querySelector('input[name=slot]:checked')?.value; if(!name || !age){ document.getElementById('regMsg').textContent='Please enter name and age.'; return; } const slotObj = SLOTS.find(function(s){ return s.id===slotVal; }) || SLOTS[0]; const reg = {id:'r_'+Date.now(),name,age,school,phone,email,notes,slot:slotObj.name.en,fee:slotObj.fee,ts:new Date().toISOString()}; const all = JSON.parse(localStorage.getItem('avis_regs')||'[]'); all.push(reg); localStorage.setItem('avis_regs', JSON.stringify(all)); document.getElementById('regMsg').innerHTML = '✅ Registered! <strong>'+escapeHtml(name)+'</strong> — Selected: <em>'+escapeHtml(slotObj.name.en)+'</em>. Fee: ₹'+slotObj.fee+'.'; showCard(reg); document.getElementById('notes').value=''; updateCounts(); });
+
+  // utility functions used in DOMContentLoaded context
+  function renderSlots(lang){ const slotsEl = document.getElementById('slots'); slotsEl.innerHTML=''; const slotArea = document.getElementById('slotArea'); slotArea.innerHTML=''; SLOTS.forEach(function(s,idx){ const wrap = document.createElement('label'); wrap.style.display='flex';wrap.style.alignItems='center';wrap.style.justifyContent='space-between';wrap.style.padding='8px';wrap.style.borderRadius='8px';wrap.style.border='1px solid #f1f5f9';wrap.style.marginBottom='8px'; const name = s.name[lang] || s.name.en; const desc = s.desc[lang] || s.desc.en; wrap.innerHTML = '<div><input type=radio name=slot value="'+s.id+'" id="slot_'+s.id+'" '+(idx===0?'checked':'')+' /> <strong style="margin-left:8px">'+name+'</strong><div class="small" style="margin-left:28px;color:var(--muted)">'+desc+'</div></div><div style="text-align:right"><div class="fee">₹'+s.fee+'</div><div class="small" style="color:var(--muted)">per visit</div></div>'; slotsEl.appendChild(wrap); const slotCard = document.createElement('div'); slotCard.className='slot'; slotCard.style.marginBottom='8px'; slotCard.innerHTML = '<div><strong>'+name+'</strong><div class="small" style="color:var(--muted)">'+desc+'</div></div><div style="text-align:right"><div class="fee">₹'+s.fee+'</div><div class="small" style="color:var(--muted)">per visit</div></div>'; slotArea.appendChild(slotCard); }); }
+  window.renderSlots = renderSlots; renderSlots('en');
+
+  // render announcements, gallery, books, counts and language toggles
+  function renderAnns(){ const area = document.getElementById('annList'); const all = JSON.parse(localStorage.getItem('avis_ann')||'[]'); if(all.length===0){ area.innerHTML='<div class="muted-2">No announcements</div>'; return; } area.innerHTML = all.map(function(a){ return '<div class="notice"><strong>Notice:</strong> '+escapeHtml(a.text)+' <div class="small" style="margin-top:6px">'+new Date(a.ts).toLocaleString()+'</div></div>'; }).join(''); }
+  window.renderAnns = renderAnns; renderAnns();
+
+  function renderGallery(){ const g = JSON.parse(localStorage.getItem('avis_gallery')||'[]'); const grid = document.getElementById('galleryGrid'); grid.innerHTML = ''; if(g.length===0){ grid.innerHTML = '<div class="photo">Reading</div><div class="photo">Kids</div><div class="photo">Workshop</div>'; return; } g.forEach(function(p){ const d = document.createElement('div'); d.className='photo'; d.textContent=p.label; grid.appendChild(d); }); }
+  window.renderGallery = renderGallery; renderGallery();
+
+  function renderBooks(){ const books = JSON.parse(localStorage.getItem('avis_books')||'[]'); const tbody = document.getElementById('booksTable').querySelector('tbody'); tbody.innerHTML=''; books.forEach(function(b){ const tr = document.createElement('tr'); tr.innerHTML = '<td>'+escapeHtml(b.title)+'</td><td>'+escapeHtml(b.author||'')+'</td><td><button data-id="'+b.id+'" class="delBook">Delete</button></td>'; tbody.appendChild(tr); }); Array.from(document.querySelectorAll('.delBook')).forEach(function(btn){ btn.addEventListener('click', function(e){ const id = e.target.dataset.id; let books = JSON.parse(localStorage.getItem('avis_books')||'[]'); books = books.filter(function(x){ return x.id!==id; }); localStorage.setItem('avis_books', JSON.stringify(books)); renderBooks(); }); }); }
+  window.renderBooks = renderBooks; renderBooks();
+
+  function updateCounts(){ const regs = JSON.parse(localStorage.getItem('avis_regs')||'[]'); document.getElementById('visCount').textContent = regs.length + ' regs'; }
+  window.updateCounts = updateCounts; updateCounts();
+
+  document.getElementById('darkToggle').addEventListener('click', function(){ document.body.classList.toggle('dark'); document.getElementById('darkToggle').textContent = document.body.classList.contains('dark') ? 'Light' : 'Dark'; });
+  document.getElementById('lang').addEventListener('change', function(e){ applyLang(e.target.value); });
+
+  function applyLang(lang){ document.getElementById('title').textContent = lang==='hi'?'एविस ऑर्बिट डिजिटल लाइब्रेरी':'Avis Orbit Digital Library'; document.getElementById('regHeading').textContent = (lang==='hi' ? 'छात्र पंजीकरण' : 'Student registration'); document.getElementById('lblName').textContent = (lang==='hi' ? 'पूरा नाम' : 'Full name'); document.getElementById('lblAge').textContent = (lang==='hi' ? 'उम्र' : 'Age'); document.getElementById('lblSchool').textContent = (lang==='hi' ? 'विद्यालय / कॉलेज' : 'School / College'); document.getElementById('lblPhone').textContent = (lang==='hi' ? 'फोन' : 'Phone'); document.getElementById('lblEmail').textContent = (lang==='hi' ? 'ईमेल' : 'Email'); document.getElementById('lblChoose').textContent = (lang==='hi' ? 'समय और शुल्क चुनें' : 'Choose a visiting slot (timings & fees)'); document.getElementById('lblNotes').textContent = (lang==='hi' ? 'नोट्स (वैकल्पिक)' : 'Notes (optional)'); document.getElementById('registerBtn').textContent = (lang==='hi' ? 'पंजीकरण' : 'Register'); document.getElementById('whatElse').textContent = (lang==='hi' ? 'अन्य सुविधाएँ' : 'What else is included'); renderSlots(lang); }
+
+});
+</script>
+</body>
+</html>
